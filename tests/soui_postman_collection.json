@@ -213,4 +213,108 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"last_name\": \"Салтыкова-Щедрина\",\n    \"first_name\": \"Анна\",\n    \"middle_name\": \"Серге
+                            "raw": "{\n    \"last_name\": \"Салтыкова-Щедрина\",\n    \"first_name\": \"Анна\",\n    \"middle_name\": \"Сергеевна\",\n    \"student_card_number\": 888999,\n    \"education_form\": \"бюджетное\",\n    \"group_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/students",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "students"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "3. Журнал успеваемости (Journal)",
+            "item": [
+                {
+                    "name": "Фиксация сдачи работы и выставление оценки (Валидное значение 45)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Статус код 200 OK\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Оценка и дата сдачи обновились в ответе\", function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData.journal_id).to.eql(1);",
+                                    "    pm.expect(jsonData.grade).to.eql(45);",
+                                    "    pm.expect(jsonData.submission_date).to.eql(\"2026-05-20\");",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"grade\": 45,\n    \"submission_date\": \"2026-05-20\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/journal/1/grade",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "journal", "1", "grade"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Выставить некорректную оценку (Негативный 61 балл)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Отказ валидации Pydantic — строго 422 Unprocessable Entity\", function () {",
+                                    "    pm.response.to.have.status(422);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"grade\": 61,\n    \"submission_date\": \"2026-05-20\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/journal/1/grade",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "journal", "1", "grade"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        }
+    ]
+}
