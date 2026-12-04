@@ -106,7 +106,7 @@ flowchart LR
 ├── .roo/                       # Конфигурация MCP для Roo Code
 ├── Makefile                    # Task-runner для запуска стенда и тестов
 └── package.json                # Зависимости и npm-скрипты (Newman)
-
+```
 ---
 
 ## 🚀 Быстрый старт
