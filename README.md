@@ -114,7 +114,7 @@ flowchart LR
 Проект разворачивается локально с помощью Docker. Предварительно убедитесь, что у вас установлены Docker и Node.js (для тестов):
 
 ```bash
-git clone [https://github.com/stasmeh/soui-qa-automation-hub.git](https://github.com/stasmeh/soui-qa-automation-hub.git)
+git clone https://github.com/stasmeh/soui-qa-automation-hub.git
 cd soui-qa-automation-hub
 make up
 ```
