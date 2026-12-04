@@ -53,3 +53,7 @@ htmlcov/
 # Logs
 *.log
 node_modules/
+
+# Personal MCP configs
+.roo/mcp.json
+mcp/cline_mcp_settings.json
