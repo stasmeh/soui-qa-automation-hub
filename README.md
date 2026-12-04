@@ -89,23 +89,23 @@ flowchart LR
 ## 📂 Структура репозитория
 ```text
 .
-├── app/                  # Исходный код FastAPI сервиса (models, database, main.py)
-├── docs/                 # QA-документация:
-│   ├── bug_reports/      #   Оформленные баг-репорты (Markdown)
-│   ├── diagrams/         #   Диаграммы (erd_schema_soui.jpg, mindmap_soui.jpg)
-│   └── test-management/  #   Тест-кейсы и отчёты о тестировании (QA_Checklist.md)
-├── init-db/              # SQL-скрипты для инициализации БД (схемы и тестовые данные)
-├── mcp/                  # Конфигурация Model Context Protocol для подключения агента
-├── tests/                # Единая директория классических автотестов:
-│   ├── postman/          #   Коллекции Postman для автотестов API
-│   ├── sql/              #   Интеграционные SQL-скрипты: проверка констрейнтов
-│   └── results/          #   Сгенерированные HTML-отчеты прогонов Newman
-├── .agent/prompts/       # Системные промпты для генерации тестов AI-агентом
-├── .github/              # Настройки CI/CD пайплайна (Actions) и шаблоны Issue/PR
-├── docker-compose.yml    # Инфраструктура стенда (FastAPI + PostgreSQL)
-├── Makefile              # Task-runner для удобного управления проектом
-└── package.json          # Скрипты запуска автотестов и зависимости (Newman)
-```
+├── app/                        # Исходный код FastAPI сервиса (models, database, main.py)
+├── docker/                     # Инфраструктура стенда:
+│   ├── docker-compose.yml      #   Описание сервисов FastAPI + PostgreSQL 16
+│   └── init-db/                #   DDL-схема и сид-данные для инициализации БД
+├── docs/                       # QA-документация:
+│   ├── bug_reports/            #   Баг-репорты в формате Markdown (BUG-001..005)
+│   ├── diagrams/               #   ERD-схема и MindMap (erd_schema_soui.jpg, mindmap_soui.jpg)
+│   ├── test-management/        #   Чек-лист покрытия и отчёт AI-аудита
+│   └── AI_Agent_Demo_Guide.md  #   Руководство по работе с MCP-агентом
+├── mcp/                        # Конфигурация MCP-сервера для Cline
+├── sql-tests/                  # SQL-скрипты проверки констрейнтов и отчётов
+├── tests/                      # Коллекция API-тестов Postman / Newman
+├── .agent/prompts/             # Системные промпты для генерации тестов и багов
+├── .github/workflows/          # CI/CD пайплайн GitHub Actions (qa.yml)
+├── .roo/                       # Конфигурация MCP для Roo Code
+├── Makefile                    # Task-runner для запуска стенда и тестов
+└── package.json                # Зависимости и npm-скрипты (Newman)
 
 ---
 
