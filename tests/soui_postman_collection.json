@@ -106,8 +106,8 @@
                             "listen": "test",
                             "script": {
                                 "exec": [
-                                    "pm.test(\"Статус код 400 или 422 Bad Request\", function () {",
-                                    "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                                    "pm.test(\"Статус код 400 Bad Request\", function () {",
+                                    "    pm.response.to.have.status(400);",
                                     "});",
                                     "",
                                     "pm.test(\"Информативное сообщение об ошибке валидации\", function () {",
@@ -130,4 +130,87 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"name\": \"Informatics\",\n    \"code_spec\": \"ИНФ\",\n    \"faculty_id
+                            "raw": "{\n    \"name\": \"Informatics\",\n    \"code_spec\": \"ИНФ\",\n    \"faculty_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/specialties",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "specialties"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "2. Студенты (Students)",
+            "item": [
+                {
+                    "name": "Получить список студентов",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Статус код 200 OK\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Ответ является массивом\", function () {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.expect(jsonData).to.be.an('array');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/students?sort_by=last_name",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "v1", "students"],
+                            "query": [
+                                {
+                                    "key": "sort_by",
+                                    "value": "last_name"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "BUG-002: Попытка создать студента с двойной фамилией (Дефис)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "pm.test(\"Текущее поведение (BUG-002): БД отклоняет дефис со статусом 400\", function () {",
+                                    "    pm.response.to.have.status(400);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Проверка, что запрос отклонен из-за Regex ограничения\", function () {",
+                                    "    var responseStr = pm.response.text();",
+                                    "    pm.expect(responseStr.toLowerCase()).to.match(/ошибка целостности|недопустимые символы|дубликат/i);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"last_name\": \"Салтыкова-Щедрина\",\n    \"first_name\": \"Анна\",\n    \"middle_name\": \"Серге
